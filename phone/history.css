@@ -1,0 +1,105 @@
+.phone .history-list {
+  min-width: 0;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;
+  padding-bottom: 6px;
+}
+.phone .history-list .history-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 12px 5px;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 570;
+}
+.phone .history-heading:first-child {margin-top: 10px}
+.history-heading svg {width: 14px; height: 14px}
+.phone .history-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 44px;
+  align-items: center;
+  position: relative;
+  border-radius: 14px;
+}
+.phone .history-row .item {
+  gap: 6px;
+  min-width: 0;
+  padding-inline-end: 4px;
+  font-weight: 450;
+}
+.phone .history-row .history-more {color: var(--sub); width: 44px; height: 44px}
+.phone .history-row .history-more svg {width: 19px}
+.phone .history-row .history-more[aria-expanded=true] {color: var(--blue); background: var(--soft)}
+.phone .history-active, .phone .history-active .item[aria-current] {
+  background: var(--bubble);
+  color: var(--blue);
+  font-weight: 590;
+}
+.phone .history-active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 14px;
+  height: 18px;
+  width: 3px;
+  background: var(--blue);
+  border-radius: 4px;
+}
+.phone .history-active .history-more {color: var(--blue)}
+.phone .history-status:not(:empty) {
+  padding: 14px 12px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.phone .history-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 3px;
+  margin: 2px 0 6px;
+  border-radius: 15px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 510;
+}
+.phone .history-action {flex: 1; gap: 7px; white-space: nowrap}
+.phone .history-action svg {color: var(--blue)}
+.phone .history-actions :disabled {opacity: .55; cursor: default}
+.phone .history-feedback:not(:empty) {
+  flex: 1 1 65%;
+  font-size: 13px;
+  padding: 6px 9px;
+  color: var(--sub);
+}
+.phone .history-edit {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.phone .history-edit input {
+  grid-column: 1 / -1;
+  color: var(--ink);
+  background: var(--soft);
+  border-radius: 11px;
+  padding-inline: 10px;
+  min-width: 0;
+  height: 44px;
+  font-size: 16px;
+}
+.phone .history-edit input:focus {outline: 2px solid var(--blue); outline-offset: -2px}
+.phone .history-edit .history-save {background: var(--primary); color: var(--on); border-radius: 11px}
+.phone .history-edit .history-save:enabled:is(:hover,:active) {background: var(--blue); color: var(--bg)}
+.phone .history-edit .history-feedback {grid-column: 1 / -1}
+.phone .history-feedback:empty {display: none}
+/* Keep the first result stationary between a touch and the search input's blur. */
+.phone.short .drawer:has(.history-list) .drawerTop:focus-within>.item {display: flex}
+.phone.short .drawer:has(.history-actions) .drawerFoot {display: none}
+.phone.short .drawer:has(.history-edit) .drawerTop {display: none}
+.phone.short .history-list .history-heading {margin-top: 8px}

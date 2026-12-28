@@ -1,0 +1,29 @@
+.phone .thread .mine{position:relative;max-width:calc(100% - 46px)}
+.phone .editPrompt{position:absolute;right:calc(100% + 1px);bottom:0;color:var(--sub)}
+.phone .editPrompt svg{width:17px;height:17px}
+.phone .versionPicker{display:flex;align-items:center;margin-left:auto;justify-content:center;flex:none;color:var(--sub)}
+.phone .versionPicker button{min-width:44px;min-height:44px}
+.phone .versionPicker button:disabled{opacity:.34;cursor:default}
+.phone .versionPicker button:first-child svg{transform:rotate(180deg)}
+.phone .versionPicker svg{width:17px;height:17px}
+.phone .versionCount{font-size:14px;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone .answer .versionPicker{margin-right:-12px}
+.phone .thread .mine.multiple{margin-bottom:54px}
+.phone .mine .versionPicker{position:absolute;top:100%;right:-10px}
+.phone[data-in-flight] :is(.versionPicker,.retryReply,.editPrompt){opacity:.42}
+.phone .revisionPanel{padding:0 10px 6px}
+.phone .revisionSub{font-size:14px;display:flex;gap:7px;align-items:center;color:var(--sub);margin:0 0 14px 2px}
+.phone .revisionText{width:100%;display:block;border-radius:16px;line-height:1.45;font-size:17px;background:var(--soft);border:1px solid var(--line);padding:13px 15px;max-height:min(32dvh,260px);resize:none;overscroll-behavior:contain}
+.phone .revisionText:focus{border-color:var(--blue)}
+.phone .revisionInfo,.phone .revisionProblem{font-size:14px;line-height:1.42;color:var(--sub);margin:12px 2px}
+.phone .revisionProblem{color:var(--ink);font-weight:550}
+.phone .revisionActions{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding-top:4px}
+.phone .cancelEdit{padding:0 14px}
+.phone .confirmEdit{gap:9px;font-weight:550;background:var(--primary);color:var(--on);border-radius:24px;padding:0 18px}
+.phone .confirmEdit:disabled{background:var(--soft);color:var(--sub)}
+.phone .confirmEdit:hover:not(:disabled),.phone .confirmEdit:active:not(:disabled){background:var(--blue);color:var(--bg)}
+.phone.short .revisionSub{display:none}
+.phone.short .revisionText{max-height:min(100px,calc(var(--vh) * .28))}
+.phone.short .revisionPanel{padding-bottom:0}
+.phone.short .revisionInfo{margin:8px 0}
+.phone.short .revisionActions{position:sticky;bottom:0;background:var(--panel)}

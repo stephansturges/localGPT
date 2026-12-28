@@ -1,0 +1,45 @@
+.phone .researchLive {
+  min-width:0;
+  overflow-wrap:anywhere;
+  padding:15px 16px;
+  background:var(--panel);
+  border-radius:20px;
+  border:1px solid var(--line);
+  font-size:16px;
+  line-height:1.45;
+}
+.researchLive + .researchLive {margin-top:8px}
+.rlHead {display:flex;align-items:center;gap:11px}
+.rlBadge {
+  flex:none;
+  width:36px;
+  height:36px;
+  color:var(--blue);
+  background:var(--bubble);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+}
+[data-status=completed][data-review=reviewed] .rlBadge {background:#ddf6ee;color:#057558}
+.night [data-status=completed][data-review=reviewed] .rlBadge {background:#173932;color:#82ebc8}
+.rlTitle {line-height:1.3}
+.rlStatus {font-weight:620;letter-spacing:-.02em}
+.rlMeta,.rlDetail,.rlKind,.rlGaps,.rlOriginal>summary {color:var(--sub);font-size:14px}
+.rlMeta {margin-top:3px;font-variant-numeric:tabular-nums}
+.rlDetail {margin-top:12px}
+.rlBody:not(:empty) {margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.rlKind {font-weight:560}
+.rlSummary {margin-top:4px;text-wrap:pretty}
+.rlSources {display:flex;align-items:center;flex-wrap:wrap;gap:3px 14px;margin-top:8px}
+.phone .rlSources a {
+  display:inline-flex;align-items:center;gap:3px;
+  text-decoration:none;min-height:36px;max-width:100%;font-size:14px;font-weight:540;
+}
+.rlSources a span {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rlGaps summary,.rlOriginal summary {cursor:pointer;padding:9px 0}
+.rlGaps {margin-bottom:-6px}
+.rlGaps div {margin:0 0 10px}
+.rlOriginal>summary {font-size:13px;width:max-content}
+.rlOriginal + .rlOriginal {margin-top:6px}
+.phone .initialReply {font-size:16px}
+.phone .initialReply>:last-child {margin-bottom:0}

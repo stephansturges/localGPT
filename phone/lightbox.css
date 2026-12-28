@@ -1,0 +1,63 @@
+.phone dialog.lightbox {
+  inset:var(--offset,0px) 0 auto;
+  width:100%;
+  height:var(--vh,100dvh);
+  max-height:none;
+  border-radius:0;
+  padding:0;
+  background:var(--bg);
+  overscroll-behavior:contain;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.phone .lightboxHead {
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;
+  gap:8px;
+  padding:calc(var(--top) + 6px) max(env(safe-area-inset-right),10px) 8px max(env(safe-area-inset-left),10px);
+}
+.phone .lightboxHead a {
+  display:grid;
+  place-items:center;
+  height:44px;
+  color:var(--ink);
+  border-radius:14px;
+}
+.phone .lightboxName {text-align:center;line-height:1.35;font-size:15px;font-weight:560}
+.phone .lightboxName bdi {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone .lightboxName small {display:block;font-size:12px;font-weight:430;color:var(--sub)}
+.phone .lightboxStage {
+  flex:1;
+  min-height:0;
+  position:relative;
+  overflow:hidden;
+  touch-action:none;
+  cursor:zoom-in;
+}
+.phone .lightboxStage.zoomed {cursor:grab}
+.phone .lightboxStage.zoomed:active {cursor:grabbing}
+.phone .lightboxStage img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+  transform:var(--image-transform);
+}
+.phone .lightboxTools {
+  align-self:center;
+  display:flex;
+  align-items:center;
+  flex:none;
+  margin:12px 0 var(--bottom);
+  padding:2px 4px;
+  border-radius:28px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.phone .lightboxTools button {border-radius:22px}
+.phone .lightboxTools button:first-child {font-size:26px;font-weight:360}
+.phone .lightboxTools button:nth-child(2) {min-width:64px;font-size:15px;font-weight:560;font-variant-numeric:tabular-nums}
+.phone .lightboxTools button:disabled {opacity:.33;cursor:default}

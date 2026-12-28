@@ -1,0 +1,38 @@
+.phone .dictation{
+ --dot:#d32640;--bar:#dfe5ee;
+ display:grid;gap:8px;
+ padding:14px 12px 12px;
+}
+.phone.night .dictation{--dot:#ff7587;--bar:#404753}
+.dictHead,.dictReading,.dictActions{display:flex;align-items:center}
+.dictHead,.dictReading{padding:0 6px}
+.dictStatus{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.02em;flex:1}
+.dictation[data-phase=recording] .dictStatus::before{
+ content:"";width:10px;height:10px;background:var(--dot);border-radius:100%;
+ box-shadow:0 0 0 4px #d3264014;
+}
+.dictTimer,.dictLimit{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.dictTimer{font-weight:550}
+.dictLimit{color:var(--sub);white-space:pre}
+.dictReading{gap:12px;min-height:22px}
+.dictSignal{font-size:14px;color:var(--sub)}
+.dictation[data-phase=recording] .dictSignal{min-width:8em}
+.dictMeter{display:flex;flex:1;align-items:center;gap:3px;height:20px;max-width:260px;min-width:0;margin-left:auto}
+.dictMeter i{background:var(--bar);min-width:0;border-radius:4px;height:16px;flex:1}
+.dictMeter i.lit{background:var(--blue)}
+.dictActions{margin-top:5px;gap:10px}
+.phone .dictActions button{flex:1;gap:8px;font-size:16px;font-weight:550;border-radius:22px;padding:0 12px}
+.phone .dictActions .dictCancel{background:var(--soft)}
+.phone .dictActions button.dictDone{background:var(--blue);color:var(--bg)}
+.phone .dictActions button:active{opacity:.83}
+.phone .dictDone:focus-visible{outline-color:var(--bg);outline-offset:-4px}
+.phone.short .dictation{padding:8px 10px;gap:4px}
+.phone.short .dictActions{margin-top:2px}
+@media(min-width:530px){
+ .dictMeter{max-width:none;gap:5px}
+ .dictReading{gap:20px}
+}
+@media(max-width:350px){
+ .dictReading{gap:8px}
+ .dictMeter{gap:2px}
+}

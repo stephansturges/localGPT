@@ -1,0 +1,117 @@
+/* Keep answer styles local to the handset. The shell supplies both palettes. */
+.phone .prose :is(h1,h2,h3,h4,h5,h6) {
+  font-size:1em;
+  line-height:1.32;
+  font-weight:650;
+  letter-spacing:-.02em;
+  margin:1.3em 0 .45em;
+  text-wrap:pretty;
+}
+.phone .prose h1 {font-size:1.3em}
+.phone .prose h2 {font-size:1.18em}
+.phone .prose h3 {font-size:1.08em}
+.phone .prose > :first-child {margin-top:0}
+.phone .prose :is(li,blockquote) > :last-child {margin-bottom:0}
+.phone .prose a {
+  color:var(--blue);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+  overflow-wrap:anywhere;
+}
+.phone .prose hr {border:none;border-top:1px solid var(--line);margin:1.35em 0}
+.phone .prose code {letter-spacing:normal}
+
+.phone .prose :is(.replyCode,.replyTable) {
+  max-width:100%;
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel);
+  margin:0 0 1em;
+}
+.phone .prose > :last-child {margin-bottom:0}
+.phone .prose .replyCode {overflow:hidden}
+.phone .prose .codeBar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 4px 0 14px;
+  color:var(--sub);
+  background:var(--soft);
+  font-size:14px;
+  font-weight:550;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.phone .prose .codeLanguage {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone .prose .codeWrap {padding-inline:6px;color:var(--sub);font-size:14px}
+.phone .prose .codeWrap[aria-pressed=true]{color:var(--blue)}
+.phone .prose .replyCode.wrapped code{width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.phone .prose .codeCopy {
+  flex:none;
+  gap:6px;
+  min-width:84px;
+  padding:0 10px;
+  color:var(--ink);
+}
+.phone .prose .codeFeedback {
+  position:absolute;
+  width:1px;
+  height:1px;
+  clip-path:inset(50%);
+  overflow:hidden;
+  white-space:nowrap;
+}
+.phone .prose .replyCode pre {
+  margin:0;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  line-height:1.55;
+}
+.phone .prose .replyCode code {
+  display:block;
+  width:max-content;
+  min-width:100%;
+  padding:13px 14px;
+  font-size:14px;
+  white-space:pre;
+  tab-size:4;
+  background:transparent;
+  color:var(--ink);
+}
+.phone .prose :is(.replyCode pre,.replyTable) {
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+}
+.phone .prose :is(.replyCode pre,.replyTable):focus-visible {
+  outline:2px solid var(--blue);
+  outline-offset:-2px;
+}
+.phone .prose .replyTable table {
+  display:table;
+  min-width:100%;
+  width:max-content;
+  max-width:none;
+  overflow:visible;
+  border-collapse:separate;
+  border-spacing:0;
+  margin:0;
+  line-height:1.4;
+  font-size:.91em;
+  font-variant-numeric:tabular-nums;
+}
+.phone .prose .replyTable :is(th,td) {
+  max-width:min(16rem,70vw);
+  padding:10px 12px;
+  border:0;
+  vertical-align:top;
+  overflow-wrap:anywhere;
+}
+.phone .prose .replyTable th {background:var(--soft);font-weight:620}
+.phone .prose .replyTable th:not([align]) {text-align:start}
+.phone .prose .replyTable td {border-top:1px solid var(--line)}
+.phone .prose .replyTable :is(td,th) + :is(td,th) {border-inline-start:1px solid var(--line)}
